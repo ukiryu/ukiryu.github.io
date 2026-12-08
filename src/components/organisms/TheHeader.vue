@@ -16,7 +16,7 @@
         <NavLink href="/register" :active="isActiveRoute('/register')">
           Register
         </NavLink>
-        <NavLink href="/schema" :active="isActiveRoute('/schema')">
+        <NavLink href="/schemas" :active="isActiveRoute('/schemas')">
           Schemas
         </NavLink>
         <NavLink :href="config.docs.ukiryu">
@@ -62,7 +62,7 @@
           <NavLink href="/register" :active="isActiveRoute('/register')" @click="closeMobileMenu">
             Register
           </NavLink>
-          <NavLink href="/schema" :active="isActiveRoute('/schema')" @click="closeMobileMenu">
+          <NavLink href="/schemas" :active="isActiveRoute('/schemas')" @click="closeMobileMenu">
             Schemas
           </NavLink>
           <NavLink :href="config.docs.ukiryu" @click="closeMobileMenu">
