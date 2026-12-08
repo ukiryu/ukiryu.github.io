@@ -5,7 +5,7 @@
       <div class="text-center">
         <h1 class="text-4xl font-bold mb-4 text-light-text dark:text-dark-text">Interface Not Found</h1>
         <p class="text-light-muted dark:text-dark-muted mb-8">The interface "{{ interfaceName }}" was not found.</p>
-        <BaseButton as="router-link" to="/register" variant="primary">
+        <BaseButton as="a" href="/register" variant="primary">
           Back to Register
         </BaseButton>
       </div>
@@ -17,11 +17,11 @@
       <section class="pt-8 pb-6 border-b border-light-border dark:border-dark-border">
         <div class="container-narrow">
           <nav class="flex items-center gap-2 text-sm text-light-muted dark:text-dark-muted mb-4">
-            <router-link to="/register" class="hover:text-brand-primary">Register</router-link>
+            <a href="/register" class="hover:text-brand-primary">Register</a>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
             </svg>
-            <router-link to="/register?tab=interfaces" class="hover:text-brand-primary">Interfaces</router-link>
+            <a href="/register?tab=interfaces" class="hover:text-brand-primary">Interfaces</a>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
             </svg>
@@ -229,15 +229,19 @@
 
 <script setup>
 import { computed } from 'vue'
-import { useRoute } from 'vue-router'
 import BaseButton from '../atoms/BaseButton.vue'
 import CodeBlock from '../molecules/CodeBlock.vue'
 import { getInterface } from '../../data/generated/interfaces'
 import config from '../../config'
 
-const route = useRoute()
-const interfaceName = computed(() => route.params.interfaceName)
-const iface = computed(() => getInterface(interfaceName.value))
+const props = defineProps({
+  interfaceName: {
+    type: String,
+    required: true,
+  },
+})
+
+const iface = computed(() => getInterface(props.interfaceName))
 
 const hasActions = computed(() => iface.value?.actions && iface.value.actions.length > 0)
 

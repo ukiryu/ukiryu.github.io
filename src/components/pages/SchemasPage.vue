@@ -28,10 +28,10 @@
           Available Schemas
         </h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <router-link
+          <a
             v-for="schema in schemaList"
             :key="schema.id"
-            :to="`/schemas/${schema.id}`"
+            :href="`/schemas/${schema.id}`"
             class="glass-card p-6 hover:border-brand-primary/30 transition-all cursor-pointer group block"
           >
             <div class="flex items-start gap-4">
@@ -52,7 +52,7 @@
                 </span>
               </div>
             </div>
-          </router-link>
+          </a>
         </div>
       </div>
     </section>

@@ -5,7 +5,7 @@
       <div class="text-center">
         <h1 class="text-4xl font-bold mb-4 text-light-text dark:text-dark-text">Tool Not Found</h1>
         <p class="text-light-muted dark:text-dark-muted mb-8">The tool "{{ toolName }}" was not found in the register.</p>
-        <BaseButton as="router-link" to="/register" variant="primary">
+        <BaseButton as="a" href="/register" variant="primary">
           Back to Register
         </BaseButton>
       </div>
@@ -17,7 +17,7 @@
       <section class="pt-8 pb-6 border-b border-light-border dark:border-dark-border">
         <div class="container-narrow">
           <nav class="flex items-center gap-2 text-sm text-light-muted dark:text-dark-muted mb-4">
-            <router-link to="/register" class="hover:text-brand-primary">Register</router-link>
+            <a href="/register" class="hover:text-brand-primary">Register</a>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
             </svg>
@@ -60,9 +60,9 @@
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-6">
             <div>
               <div class="text-xs text-light-muted dark:text-dark-muted uppercase tracking-wider mb-1">Interface</div>
-              <router-link :to="`/register/interfaces/${tool.interface}`" class="text-brand-primary hover:text-brand-light font-medium">
+              <a :href="`/register/interfaces/${tool.interface}`" class="text-brand-primary hover:text-brand-light font-medium">
                 {{ tool.interface }}
-              </router-link>
+              </a>
             </div>
             <div>
               <div class="text-xs text-light-muted dark:text-dark-muted uppercase tracking-wider mb-1">Implementations</div>
@@ -345,16 +345,20 @@
 
 <script setup>
 import { computed } from 'vue'
-import { useRoute } from 'vue-router'
 import BaseButton from '../atoms/BaseButton.vue'
 import CodeBlock from '../molecules/CodeBlock.vue'
 import CommandBuilder from '../command-builder/CommandBuilder.vue'
 import { getTool } from '../../data/generated/tools'
 import config from '../../config'
 
-const route = useRoute()
-const toolName = computed(() => route.params.toolName)
-const tool = computed(() => getTool(toolName.value))
+const props = defineProps({
+  toolName: {
+    type: String,
+    required: true,
+  },
+})
+
+const tool = computed(() => getTool(props.toolName))
 
 // Aggregate platforms and shells from profiles if available
 const allPlatforms = computed(() => {

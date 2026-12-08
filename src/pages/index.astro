@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import HeroSection from '../components/organisms/HeroSection.vue'
+import PhilosophySection from '../components/organisms/PhilosophySection.vue'
+import FeaturesSection from '../components/organisms/FeaturesSection.vue'
+import ArchitectureSection from '../components/organisms/ArchitectureSection.vue'
+import CodeSection from '../components/organisms/CodeSection.vue'
+import EcosystemSection from '../components/organisms/EcosystemSection.vue'
+import QuickStartSection from '../components/organisms/QuickStartSection.vue'
+---
+
+<BaseLayout
+  title="Ukiryu - OpenAPI for CLI Tools"
+  description="Ukiryu - OpenAPI for CLI Tools. A declarative framework for defining command-line interfaces with platform-adaptive execution and type safety."
+>
+  <div class="home-page">
+    <HeroSection />
+    <PhilosophySection />
+    <FeaturesSection />
+    <ArchitectureSection />
+    <CodeSection client:visible />
+    <EcosystemSection />
+    <QuickStartSection client:visible />
+  </div>
+</BaseLayout>

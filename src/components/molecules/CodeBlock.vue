@@ -45,6 +45,8 @@ const copyCode = async () => {
 </script>
 
 <style scoped>
+@reference "../../styles/global.css";
+
 .code-block code {
   @apply font-mono text-light-text dark:text-dark-text;
 }

@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro'
+import InterfaceDetailPage from '../../../components/pages/InterfaceDetailPage.vue'
+import { interfacesList } from '../../../data/generated/interfaces'
+
+export function getStaticPaths() {
+  return (interfacesList || []).map((iface) => ({
+    params: { interfaceName: iface.name },
+    props: { iface },
+  }))
+}
+
+const { interfaceName } = Astro.params
+const { iface } = Astro.props
+const displayName = iface?.display_name || interfaceName
+const description = iface?.description || `Ukiryu interface contract documentation for ${displayName}.`
+---
+
+<BaseLayout
+  title={`${displayName} - Interface - Ukiryu`}
+  description={description}
+>
+  <InterfaceDetailPage client:load interfaceName={interfaceName} />
+</BaseLayout>
