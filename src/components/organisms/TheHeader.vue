@@ -2,21 +2,21 @@
   <header class="header" :class="{ 'header-scrolled': isScrolled }">
     <nav class="container-wide flex items-center justify-between h-16 sm:h-20">
       <!-- Logo -->
-      <router-link to="/" class="flex items-center gap-2 group">
+      <a href="/" class="flex items-center gap-2 group">
         <div class="w-28 sm:w-36">
           <Logo class="w-full h-auto" />
         </div>
-      </router-link>
+      </a>
 
       <!-- Desktop Navigation -->
       <div class="hidden md:flex items-center gap-1">
-        <NavLink to="/" :as="RouterLink" :active="isActiveRoute('/')">
+        <NavLink href="/" :active="isActiveRoute('/')">
           Home
         </NavLink>
-        <NavLink to="/register" :as="RouterLink" :active="isActiveRoute('/register')">
+        <NavLink href="/register" :active="isActiveRoute('/register')">
           Register
         </NavLink>
-        <NavLink to="/schemas" :as="RouterLink" :active="isActiveRoute('/schemas')">
+        <NavLink href="/schemas" :active="isActiveRoute('/schemas')">
           Schemas
         </NavLink>
         <NavLink :href="config.docs.ukiryu">
@@ -39,6 +39,7 @@
         <!-- Mobile menu button -->
         <button
           class="md:hidden p-2 rounded-lg text-light-muted dark:text-white hover:bg-light-surface dark:hover:bg-dark-surface"
+          aria-label="Toggle navigation menu"
           @click="isMobileMenuOpen = !isMobileMenuOpen"
         >
           <svg v-if="!isMobileMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -55,13 +56,13 @@
     <transition name="slide">
       <div v-if="isMobileMenuOpen" class="md:hidden border-t border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg">
         <div class="container-wide py-4 flex flex-col gap-1">
-          <NavLink to="/" :as="RouterLink" :active="isActiveRoute('/')" @click="closeMobileMenu">
+          <NavLink href="/" :active="isActiveRoute('/')" @click="closeMobileMenu">
             Home
           </NavLink>
-          <NavLink to="/register" :as="RouterLink" :active="isActiveRoute('/register')" @click="closeMobileMenu">
+          <NavLink href="/register" :active="isActiveRoute('/register')" @click="closeMobileMenu">
             Register
           </NavLink>
-          <NavLink to="/schemas" :as="RouterLink" :active="isActiveRoute('/schemas')" @click="closeMobileMenu">
+          <NavLink href="/schemas" :active="isActiveRoute('/schemas')" @click="closeMobileMenu">
             Schemas
           </NavLink>
           <NavLink :href="config.docs.ukiryu" @click="closeMobileMenu">
@@ -82,18 +83,31 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
-import { RouterLink, useRoute } from 'vue-router'
 import ThemeToggle from '../atoms/ThemeToggle.vue'
 import NavLink from '../molecules/NavLink.vue'
 import Logo from '../atoms/Logo.vue'
 import config from '../../config'
 
-const route = useRoute()
+const props = defineProps({
+  currentPath: {
+    type: String,
+    default: '/',
+  },
+})
+
 const isScrolled = ref(false)
 const isMobileMenuOpen = ref(false)
 
+const normalizePath = (p) => {
+  if (!p || p === '/') return '/'
+  return p.replace(/\/+$/, '')
+}
+
 const isActiveRoute = (path) => {
-  return route.path === path
+  const current = normalizePath(props.currentPath)
+  const target = normalizePath(path)
+  if (target === '/') return current === '/'
+  return current === target || current.startsWith(`${target}/`)
 }
 
 const closeMobileMenu = () => {
@@ -114,6 +128,8 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
+@reference "../../styles/global.css";
+
 .header {
   @apply sticky top-0 z-50;
   @apply bg-light-bg/80 dark:bg-dark-bg/80;

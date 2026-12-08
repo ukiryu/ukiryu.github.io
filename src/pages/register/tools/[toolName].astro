@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro'
+import ToolDetailPage from '../../../components/pages/ToolDetailPage.vue'
+import { toolsList } from '../../../data/generated/tools'
+
+export function getStaticPaths() {
+  return (toolsList || []).map((tool) => ({
+    params: { toolName: tool.name },
+    props: { tool },
+  }))
+}
+
+const { toolName } = Astro.params
+const { tool } = Astro.props
+const displayName = tool?.display_name || toolName
+const description = tool?.description || `Ukiryu tool profile documentation for ${displayName}.`
+---
+
+<BaseLayout
+  title={`${displayName} - Tool Register - Ukiryu`}
+  description={description}
+>
+  <ToolDetailPage client:load toolName={toolName} />
+</BaseLayout>

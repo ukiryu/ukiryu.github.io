@@ -115,10 +115,10 @@
           <p class="text-light-muted dark:text-dark-muted">No tools found matching "{{ searchQuery }}"</p>
         </div>
         <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <router-link
+          <a
             v-for="tool in filteredTools"
             :key="tool.name"
-            :to="`/register/tools/${tool.name}`"
+            :href="`/register/tools/${tool.name}`"
             class="glass-card p-4 hover:border-brand-primary/30 transition-all cursor-pointer group block"
           >
             <div class="flex items-start justify-between mb-2">
@@ -153,7 +153,7 @@
                 View details →
               </span>
             </div>
-          </router-link>
+          </a>
         </div>
       </div>
     </section>
@@ -171,10 +171,10 @@
           <p class="text-light-muted dark:text-dark-muted">No interfaces found matching "{{ searchQuery }}"</p>
         </div>
         <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <router-link
+          <a
             v-for="iface in filteredInterfaces"
             :key="iface.name"
-            :to="`/register/interfaces/${iface.name}`"
+            :href="`/register/interfaces/${iface.name}`"
             class="glass-card p-4 hover:border-brand-primary/30 transition-all cursor-pointer group block"
           >
             <div class="flex items-start justify-between mb-2">
@@ -205,7 +205,7 @@
                 View interface →
               </span>
             </div>
-          </router-link>
+          </a>
         </div>
       </div>
     </section>
@@ -213,13 +213,20 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { toolsList, categories, getTotalImplementations } from '../../data/generated/tools'
 import { interfacesList } from '../../data/generated/interfaces'
 
 const searchQuery = ref('')
 const selectedCategory = ref(null)
 const activeTab = ref('tools')
+
+onMounted(() => {
+  const params = new URLSearchParams(window.location.search)
+  if (params.get('tab') === 'interfaces') {
+    activeTab.value = 'interfaces'
+  }
+})
 
 const totalImplementations = computed(() => getTotalImplementations())
 

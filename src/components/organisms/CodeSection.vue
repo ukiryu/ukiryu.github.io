@@ -115,6 +115,8 @@ import CodeBlock from '../molecules/CodeBlock.vue'
 </script>
 
 <style scoped>
+@reference "../../styles/global.css";
+
 .code-panel {
   @apply bg-light-bg dark:bg-dark-bg rounded-xl p-4;
 }

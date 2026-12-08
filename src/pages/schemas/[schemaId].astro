@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import SchemaDetailPage from '../../components/pages/SchemaDetailPage.vue'
+import { schemaList, getSchema } from '../../data/schemas'
+
+export function getStaticPaths() {
+  return schemaList.map((schema) => ({
+    params: { schemaId: schema.id },
+  }))
+}
+
+const { schemaId } = Astro.params
+const schema = getSchema(schemaId)
+const title = schema ? `${schema.name} - Schemas - Ukiryu` : 'Schema Not Found - Ukiryu'
+const description = schema?.description || 'Ukiryu YAML schema documentation.'
+---
+
+<BaseLayout title={title} description={description}>
+  <SchemaDetailPage client:load schemaId={schemaId} />
+</BaseLayout>

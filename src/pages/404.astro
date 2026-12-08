@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+---
+
+<BaseLayout
+  title="Page Not Found - Ukiryu"
+  description="The requested page could not be found."
+  noindex={true}
+>
+  <section class="min-h-[60vh] flex items-center justify-center">
+    <div class="container-narrow text-center py-20">
+      <p class="text-sm font-mono uppercase tracking-wider text-brand-primary mb-3">404</p>
+      <h1 class="text-4xl sm:text-5xl font-bold mb-4 text-light-text dark:text-dark-text">
+        Page Not Found
+      </h1>
+      <p class="text-light-muted dark:text-dark-muted mb-8 max-w-md mx-auto">
+        The page you are looking for does not exist or has been moved.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a
+          href="/"
+          class="inline-flex items-center justify-center gap-2 font-medium rounded-lg transition-all duration-200 bg-brand-primary text-white hover:bg-brand-dark px-5 py-2.5 text-base"
+        >
+          Go Home
+        </a>
+        <a
+          href="/register"
+          class="inline-flex items-center justify-center gap-2 font-medium rounded-lg transition-all duration-200 bg-light-surface text-light-text border border-light-border dark:bg-dark-surface dark:text-dark-text dark:border-dark-border hover:border-brand-primary px-5 py-2.5 text-base"
+        >
+          Browse Register
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

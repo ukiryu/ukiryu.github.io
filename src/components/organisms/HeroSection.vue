@@ -73,6 +73,8 @@ import config from '../../config'
 </script>
 
 <style scoped>
+@reference "../../styles/global.css";
+
 .dragon-shape {
   @apply absolute rounded-full opacity-30 blur-3xl;
 }

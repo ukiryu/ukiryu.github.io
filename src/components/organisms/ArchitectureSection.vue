@@ -135,6 +135,8 @@
 </script>
 
 <style scoped>
+@reference "../../styles/global.css";
+
 .layer-block {
   @apply transition-all duration-300;
 }

@@ -5,7 +5,7 @@
       <div class="text-center">
         <h1 class="text-4xl font-bold mb-4 text-light-text dark:text-dark-text">Schema Not Found</h1>
         <p class="text-light-muted dark:text-dark-muted mb-8">The schema "{{ schemaId }}" was not found.</p>
-        <BaseButton as="router-link" to="/schemas" variant="primary">
+        <BaseButton as="a" href="/schemas" variant="primary">
           Back to Schemas
         </BaseButton>
       </div>
@@ -17,7 +17,7 @@
       <section class="pt-8 pb-6 border-b border-light-border dark:border-dark-border">
         <div class="container-narrow">
           <nav class="flex items-center gap-2 text-sm text-light-muted dark:text-dark-muted mb-4">
-            <router-link to="/schemas" class="hover:text-brand-primary">Schemas</router-link>
+            <a href="/schemas" class="hover:text-brand-primary">Schemas</a>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
             </svg>
@@ -163,13 +163,17 @@
 
 <script setup>
 import { ref, computed } from 'vue'
-import { useRoute } from 'vue-router'
 import BaseButton from '../atoms/BaseButton.vue'
 import CodeBlock from '../molecules/CodeBlock.vue'
 import { getSchema } from '../../data/schemas'
 
-const route = useRoute()
-const schemaId = computed(() => route.params.schemaId)
-const schema = computed(() => getSchema(schemaId.value))
+const props = defineProps({
+  schemaId: {
+    type: String,
+    required: true,
+  },
+})
+
+const schema = computed(() => getSchema(props.schemaId))
 const activeSection = ref('root')
 </script>
