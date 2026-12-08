@@ -31,7 +31,7 @@
           <a
             v-for="schema in schemaList"
             :key="schema.id"
-            :href="`/schemas/${schema.id}`"
+            :href="`/schema/${schema.id}`"
             class="glass-card p-6 hover:border-brand-primary/30 transition-all cursor-pointer group block"
           >
             <div class="flex items-start gap-4">
