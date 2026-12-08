@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand-primary: #377a82;
+  --color-brand-dark: #204153;
+  --color-brand-light: #548888;
+  --color-brand-accent: #5c8b8a;
+  --color-brand-deep: #215d6c;
+
+  --color-dragon-teal: #377a82;
+  --color-dragon-deep: #204153;
+  --color-dragon-ocean: #215d6c;
+  --color-dragon-sage: #5c8b8a;
+  --color-dragon-foam: #8fb3a8;
+
+  --color-dark-bg: #0a0f12;
+  --color-dark-surface: #11181c;
+  --color-dark-border: #1e2d36;
+  --color-dark-text: #e8eef0;
+  --color-dark-muted: #6b8088;
+
+  --color-light-bg: #f8fafb;
+  --color-light-surface: #ffffff;
+  --color-light-border: #dce5e8;
+  --color-light-text: #1a2228;
+  --color-light-muted: #5a6870;
+
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-delay: float 6s ease-in-out 2s infinite;
+  --animate-glide: glide 8s ease-in-out infinite;
+  --animate-glide-delay: glide 8s ease-in-out 3s infinite;
+  --animate-unfold: unfold 1.2s ease-out forwards;
+  --animate-fade-in-up: fade-in-up 0.6s ease-out forwards;
+  --animate-fade-in: fade-in 0.4s ease-out forwards;
+  --animate-scale-in: scale-in 0.3s ease-out forwards;
+  --animate-swoop: swoop 0.8s ease-out forwards;
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+
+  @keyframes glide {
+    0%, 100% {
+      transform: translateX(0) translateY(0);
+    }
+    25% {
+      transform: translateX(10px) translateY(-8px);
+    }
+    50% {
+      transform: translateX(0) translateY(-12px);
+    }
+    75% {
+      transform: translateX(-10px) translateY(-8px);
+    }
+  }
+
+  @keyframes unfold {
+    0% {
+      transform: scale(0.85) rotate(-3deg);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1) rotate(0deg);
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade-in-up {
+    0% {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade-in {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes scale-in {
+    0% {
+      transform: scale(0.95);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes swoop {
+    0% {
+      transform: translateY(-30px) scale(0.9);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body bg-light-bg text-light-text;
+    @apply dark:bg-dark-bg dark:text-dark-text;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-semibold tracking-tight;
+  }
+
+  code {
+    @apply font-mono;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-light-border rounded-full;
+    @apply dark:bg-dark-border;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-light-muted;
+    @apply dark:bg-dark-muted;
+  }
+}
+
+@layer components {
+  .container-narrow {
+    @apply max-w-5xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .container-wide {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-brand-deep via-brand-primary to-brand-light bg-clip-text text-transparent;
+  }
+
+  .glass-card {
+    @apply bg-light-surface/80 backdrop-blur-lg border border-light-border;
+    @apply dark:bg-dark-surface/80 dark:border-dark-border;
+    @apply rounded-2xl shadow-lg;
+  }
+
+  .interactive-card {
+    @apply bg-light-surface/80 backdrop-blur-lg border border-light-border;
+    @apply dark:bg-dark-surface/80 dark:border-dark-border;
+    @apply rounded-2xl shadow-lg transition-all duration-300;
+    @apply hover:shadow-xl hover:-translate-y-1;
+  }
+
+  .section-reveal {
+    @apply opacity-0 translate-y-8;
+  }
+
+  .section-reveal.visible {
+    @apply animate-fade-in-up opacity-100 translate-y-0;
+  }
+
+  /* Dragon-themed glow effects */
+  .dragon-glow {
+    box-shadow: 0 0 40px rgba(55, 122, 130, 0.15),
+                0 0 80px rgba(55, 122, 130, 0.1);
+  }
+
+  .dragon-border {
+    border-image: linear-gradient(135deg, #377a82, #548888) 1;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
