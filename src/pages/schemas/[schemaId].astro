@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import SchemaDetailPage from '../../components/pages/SchemaDetailPage.vue'
-import { schemaList, getSchema } from '../../data/schemas'
+import { schemaList, getSchema } from '../../data/generated/schemas'
 
 export function getStaticPaths() {
   return schemaList.map((schema) => ({

@@ -38,15 +38,15 @@ const ROUTES = [
     markers: ['Tool Register', 'Implementations'],
   },
   {
-    path: '/schema',
+    path: '/schemas',
     markers: ['Schemas', 'Tool Profile Schema', 'Interface Schema'],
   },
   {
-    path: '/schema/tool',
+    path: '/schemas/tool',
     markers: ['Tool Profile Schema', 'Root Properties'],
   },
   {
-    path: '/schema/interface',
+    path: '/schemas/interface',
     markers: ['Interface Schema', 'Root Properties'],
   },
 ]

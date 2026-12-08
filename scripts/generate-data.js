@@ -536,14 +536,89 @@ export const interfaceStats = {
   fs.writeFileSync(path.join(OUTPUT_PATH, 'interfaces.js'), interfacesOutput)
   console.log('  - interfaces.js')
 
-  // Schemas (just copy the raw YAML as JSON for now)
+  // Schemas (transform ukiryu/schemas YAML into UI schema format, with fallback to ../schemas.js)
+  const schemaEntries = {}
+  const fallbackMeta = {
+    tool: {
+      name: 'Tool Profile Schema',
+      description: 'YAML Schema for Ukiryu Tool Profiles. This schema defines the structure for tool profile YAML files.',
+    },
+    interface: {
+      name: 'Interface Schema',
+      description: 'YAML Schema for Ukiryu Interface Definitions. Interfaces define abstract API contracts that multiple tools can implement.',
+    },
+  }
+
+  function mapProperties(propertiesObj = {}, requiredList = []) {
+    const reqSet = new Set(Array.isArray(requiredList) ? requiredList : [])
+    return Object.entries(propertiesObj).map(([propName, propDef]) => {
+      const def = propDef || {}
+      let typeStr = Array.isArray(def.type) ? def.type.join(' or ') : (def.type || 'any')
+      if (def.format) {
+        typeStr = `${typeStr} (${def.format})`
+      }
+      const values = def.enum || def.items?.enum || undefined
+      const item = {
+        name: propName,
+        type: typeStr,
+        required: reqSet.has(propName),
+        description: (def.description || '').trim(),
+      }
+      if (values && Array.isArray(values)) {
+        item.values = values
+      }
+      return item
+    })
+  }
+
+  for (const [version, files] of Object.entries(schemas)) {
+    for (const fileEntry of files) {
+      const id = fileEntry.file.replace(/\.schema\.ya?ml$/, '')
+      const data = fileEntry.data || {}
+      const meta = fallbackMeta[id] || {}
+      const defs = data.definitions || data.$defs || {}
+      const definitions = Object.entries(defs).map(([defName, defObj]) => ({
+        name: defName,
+        description: (defObj?.description || '').trim(),
+        properties: mapProperties(defObj?.properties, defObj?.required),
+      }))
+
+      schemaEntries[id] = {
+        id,
+        name: data.title || meta.name || `${id.charAt(0).toUpperCase()}${id.slice(1)} Schema`,
+        version,
+        description: (data.description || meta.description || '').trim(),
+        uri: `https://raw.githubusercontent.com/ukiryu/schemas/main/${version}/${fileEntry.file}`,
+        githubUrl: `https://github.com/ukiryu/schemas/blob/main/${version}/${fileEntry.file}`,
+        rootProperties: mapProperties(data.properties, data.required),
+        definitions,
+      }
+    }
+  }
+
   const schemasOutput = `// Auto-generated from ukiryu/schemas
 // Do not edit manually - run npm run generate-data to update
+import { schemas as fallbackSchemas } from '../schemas.js'
 
-export const schemas = ${JSON.stringify(schemas, null, 2)}
+const generatedSchemas = ${JSON.stringify(schemaEntries, null, 2)}
 
-export function getSchema(version, name) {
-  return schemas[version]?.find(s => s.file === \`\${name}.yaml\`)?.data || null
+export const schemas = Object.keys(generatedSchemas).length > 0
+  ? Object.fromEntries(
+      Object.entries(generatedSchemas).map(([id, s]) => [
+        id,
+        {
+          ...(fallbackSchemas[id] || {}),
+          ...s,
+          example: fallbackSchemas[id]?.example || s.example || '',
+        },
+      ])
+    )
+  : fallbackSchemas
+
+export const schemaList = Object.values(schemas)
+
+export function getSchema(id) {
+  return schemas[id] || null
 }
 
 export function getSchemaVersions() {
