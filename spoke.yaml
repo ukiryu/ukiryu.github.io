@@ -1,0 +1,5 @@
+id: ukiryu
+name: Ukiryu
+base: https://www.ukiryu.com
+contentDir: src/pages/blog
+outDir: dist/news-data
