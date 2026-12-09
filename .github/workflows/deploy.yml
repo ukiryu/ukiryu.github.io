@@ -52,7 +52,7 @@ jobs:
           SCHEMAS_PATH: ./schemas
 
       - name: Build
-        run: npx astro build
+        run: npx astro build && node scripts/emit-newsml.mjs
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

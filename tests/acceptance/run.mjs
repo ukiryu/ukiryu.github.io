@@ -218,6 +218,14 @@ async function runRouteChecks(baseUrl) {
     recordFail('sitemap', 'dist/sitemap-index.xml missing')
   }
 
+  // NewsML-G2 feed check
+  const newsmlPath = path.join(DIST_DIR, 'news-data', 'newsml.xml')
+  if (fs.existsSync(newsmlPath)) {
+    recordPass('newsml', 'dist/news-data/newsml.xml exists')
+  } else {
+    recordFail('newsml', 'dist/news-data/newsml.xml missing')
+  }
+
   // Unknown path must yield 404 + 404.html content
   try {
     const unknownPath = '/this-route-does-not-exist-acceptance-check'
