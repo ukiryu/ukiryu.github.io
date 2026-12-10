@@ -4,12 +4,22 @@ date: 2026-12-09
 authors:
   - Ukiryu
 
-title: "Ukiryu: project news"
-description: "The Ukiryu project site now publishes dated news and a machine-readable feed."
+
+title: "Ukiryu: open definitions for command-line interfaces"
+description: "A framework for defining command-line interfaces as declarative APIs — open definitions for CLI tools."
 ---
 
-This site now publishes dated news for the Ukiryu project.
+HTTP interfaces have a specification language on which the industry agrees: an
+interface is defined once, and clients, documentation, and validators follow
+from that definition. Command-line interfaces have not had an equivalent;
+their contracts are encoded in argument parsers, help text, and convention,
+and each consumer interprets them independently.
 
-Posts land here first: releases, changes, and notes — readable as plain pages and available as a machine-readable NewsML-G2 feed for syndication.
+Ukiryu is a framework for
+defining command-line interfaces as declarative APIs — open definitions for
+CLI tools, so that the interface is specified once and every downstream
+consumer reads the same specification.
 
-The project is developed in the open; see the site for sources and documentation.
+Ukiryu is developed in the open under
+the ukiryu organization, and the definitions, sources, and documentation are
+available on this site and in the repository.
