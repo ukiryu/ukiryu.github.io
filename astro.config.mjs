@@ -11,6 +11,13 @@ const __dirname = dirname(__filename)
 export default defineConfig({
   site: 'https://www.ukiryu.com',
   output: 'static',
+  // SPA-era convenience route: /register/<tool> was a shortcut for the
+  // canonical /register/tools/<tool> page. Static output emits a
+  // meta-refresh page per generated tool (the destination route supplies
+  // getStaticPaths).
+  redirects: {
+    '/register/[toolName]': '/register/tools/[toolName]',
+  },
   integrations: [
     vue({
       template: {
