@@ -49,6 +49,10 @@ const ROUTES = [
     path: '/schemas/interface',
     markers: ['Interface Schema', 'Root Properties'],
   },
+  {
+    path: '/blog',
+    markers: ['Blog', 'Ukiryu: open definitions for command-line interfaces'],
+  },
 ]
 
 let passed = 0
@@ -221,7 +225,19 @@ async function runRouteChecks(baseUrl) {
   // NewsML-G2 feed check
   const newsmlPath = path.join(DIST_DIR, 'news-data', 'newsml.xml')
   if (fs.existsSync(newsmlPath)) {
-    recordPass('newsml', 'dist/news-data/newsml.xml exists')
+    const newsmlXml = fs.readFileSync(newsmlPath, 'utf8')
+    const hasLaunchHeadline = newsmlXml.includes(
+      '<headline>Ukiryu: open definitions for command-line interfaces</headline>'
+    )
+    const hasInternalPost = newsmlXml.includes('newsmlg2-spoke-feed')
+    if (hasLaunchHeadline && !hasInternalPost) {
+      recordPass('newsml', 'dist/news-data/newsml.xml exists with product launch headline and no internal post')
+    } else {
+      recordFail(
+        'newsml',
+        `unexpected feed content (hasLaunchHeadline=${hasLaunchHeadline}, hasInternalPost=${hasInternalPost})`
+      )
+    }
   } else {
     recordFail('newsml', 'dist/news-data/newsml.xml missing')
   }
