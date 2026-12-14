@@ -60,7 +60,7 @@
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-6">
             <div>
               <div class="text-xs text-light-muted dark:text-dark-muted uppercase tracking-wider mb-1">Interface</div>
-              <a :href="`/register/interfaces/${tool.interface}`" class="text-brand-primary hover:text-brand-light font-medium">
+              <a :href="`/register/interfaces/${tool.interface.split('/')[0]}`" class="text-brand-primary hover:text-brand-light font-medium">
                 {{ tool.interface }}
               </a>
             </div>
