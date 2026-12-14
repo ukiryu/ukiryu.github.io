@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+---
+
+<BaseLayout
+  title="Privacy Policy - Ukiryu"
+  description="Privacy Policy for the Ukiryu website operated by Ribose Inc."
+>
+  <section class="section-padding">
+    <div class="container-narrow max-w-3xl">
+      <h1 class="text-3xl sm:text-4xl font-bold text-light-text dark:text-dark-text mb-4">
+        Privacy Policy
+      </h1>
+      <p class="text-sm text-light-muted dark:text-dark-muted mb-10">
+        Ukiryu is an open source project of <a href="https://www.ribose.com" target="_blank" rel="noopener" class="text-brand-primary hover:underline">Ribose Inc.</a>
+      </p>
+
+      <div class="space-y-8 text-light-muted dark:text-dark-muted leading-relaxed">
+        <div>
+          <h2 class="text-xl font-semibold text-light-text dark:text-dark-text mb-2">
+            Overview
+          </h2>
+          <p>
+            This website (<span class="font-mono text-sm">www.ukiryu.com</span>) is a static
+            documentation and project site for Ukiryu. We do not require account registration,
+            do not collect personal information through forms, and do not use advertising or
+            cross-site tracking cookies.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-semibold text-light-text dark:text-dark-text mb-2">
+            Local Storage
+          </h2>
+          <p>
+            To remember your light or dark theme preference across visits, this site stores a
+            single preference value (<span class="font-mono text-sm">ukiryu-theme</span>) in your
+            browser's <span class="font-mono text-sm">localStorage</span>. This value remains on
+            your device and is never transmitted to our servers.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-semibold text-light-text dark:text-dark-text mb-2">
+            Hosting and Third-Party Services
+          </h2>
+          <p>
+            This site is hosted on GitHub Pages, which may process standard server access logs
+            (such as IP address, browser type, and request timestamp) in accordance with the
+            GitHub Privacy Statement. External links on this site point to third-party services
+            such as GitHub, RubyGems, and Ribose, each governed by its own privacy policy.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-semibold text-light-text dark:text-dark-text mb-2">
+            Contact
+          </h2>
+          <p>
+            For questions about this privacy policy or the Ukiryu project, please visit
+            <a href="https://www.ribose.com" target="_blank" rel="noopener" class="text-brand-primary hover:underline">ribose.com</a>
+            or open an issue in the
+            <a href="https://github.com/ukiryu/ukiryu/issues" target="_blank" rel="noopener" class="text-brand-primary hover:underline">Ukiryu GitHub repository</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

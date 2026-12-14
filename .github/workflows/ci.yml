@@ -24,3 +24,6 @@ jobs:
 
       - name: Run acceptance tests
         run: node tests/acceptance/run.mjs
+
+      - name: Conformance check
+        run: npm run check:conformance
