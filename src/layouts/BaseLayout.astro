@@ -49,7 +49,7 @@ const jsonLd = {
     <meta name="description" content={description} />
     <meta name="keywords" content={keywords} />
     {noindex && <meta name="robots" content="noindex" />}
-    <link rel="canonical" href={canonicalUrl} />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
 
     <!-- Open Graph -->
     <meta property="og:type" content={ogType} />

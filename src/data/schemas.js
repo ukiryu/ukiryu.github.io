@@ -6,7 +6,7 @@ export const schemas = {
     name: 'Tool Profile Schema',
     version: 'v1',
     description: 'YAML Schema for Ukiryu Tool Profiles. This schema defines the structure for tool profile YAML files.',
-    uri: '/schemas/v1/tool.schema.yaml',
+    uri: 'https://raw.githubusercontent.com/ukiryu/schemas/main/v1/tool.schema.yaml',
     githubUrl: 'https://github.com/ukiryu/ukiryu/blob/main/schemas/v1/tool.schema.yaml',
 
     rootProperties: [
@@ -142,7 +142,7 @@ profiles:
     name: 'Interface Schema',
     version: 'v1',
     description: 'YAML Schema for Ukiryu Interface Definitions. This schema defines the structure for interface YAML files - abstract contracts that multiple tools can implement.',
-    uri: '/schemas/v1/interface.schema.yaml',
+    uri: 'https://raw.githubusercontent.com/ukiryu/schemas/main/v1/interface.schema.yaml',
     githubUrl: 'https://github.com/ukiryu/ukiryu/blob/main/schemas/v1/interface.schema.yaml',
 
     rootProperties: [
